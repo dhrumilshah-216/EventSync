@@ -1,0 +1,25 @@
+# EventSync Sync Rules
+# Defines the offline-first synchronization policy for the PowerSync engine.
+
+sync:
+  # Push strategy for locally captured leads
+  push:
+    - table: contacts
+      when: sync_status == 'pending'
+      endpoint: POST /leads/bulk
+      on_success:
+        set: { sync_status: synced }
+        fields: [sync_status]
+
+  # Pull / conflict resolution strategy
+  pull:
+    - table: contacts
+      endpoint: GET /leads
+      interval_ms: 15000
+      on_conflict: server_wins
+
+  # Global offline policy
+  offline:
+    write_mode: local_only        # always write to IndexedDB first
+    queue_on_offline: true        # queue writes while offline
+    auto_sync_on_reconnect: true  # flush queue when back online

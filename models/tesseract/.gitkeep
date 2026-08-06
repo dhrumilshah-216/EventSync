@@ -1,0 +1,3 @@
+# Tesseract model directory
+Place Tesseract.js trained language data here for the ocrWorker.
+Expected: eng.traineddata.gzip (tesseract.js-core).

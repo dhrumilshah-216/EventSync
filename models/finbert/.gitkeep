@@ -1,0 +1,3 @@
+# FinBERT model directory
+Place FinBERT sentiment / intent model weights here for the nlpWorker.
+Expected: config.json + model.safetensors (transformers.js).

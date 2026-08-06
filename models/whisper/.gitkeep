@@ -1,0 +1,3 @@
+# Whisper model directory
+Place Whisper speech-to-text model weights here for the speechWorker.
+Expected: ggml-base.bin / model.bin (or HF safetensors for transformers.js).
